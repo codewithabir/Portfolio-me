@@ -30,18 +30,36 @@ const Hero = ({ onOpenResume }) => {
   const canvasRef = useRef(null);
   const cardRef = useRef(null);
   
+  const resolveAssetUrl = (src) => {
+    if (!src) return src;
+    if (/^(https?:|data:|blob:)/i.test(src)) return src;
+    const clean = src.replace(/^\.?\//, '');
+    const appBase = window.location.pathname
+      .replace(/\/admin\/?$/i, '')
+      .replace(/\/+$/, '');
+    return `${appBase}/${clean}`;
+  };
+
   // List of candidate images to try in order
   const candidateImages = [
     personalData.profileImage,
-    '/profile.png',
-    '/profile.jpg',
-    '/profile.jpeg',
-    '/profile.webp'
-  ].filter(Boolean);
+    'profile.png',
+    'profile.jpg',
+    'profile.jpeg',
+    'profile.webp'
+  ]
+    .filter(Boolean)
+    .map(resolveAssetUrl)
+    .filter((val, idx, arr) => arr.indexOf(val) === idx);
 
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
   const [hasAllFailed, setHasAllFailed] = useState(false);
   const [isEarthquakeGlitch, setIsEarthquakeGlitch] = useState(false);
+
+  useEffect(() => {
+    setCurrentImgIndex(0);
+    setHasAllFailed(false);
+  }, [personalData.profileImage]);
 
   // Dynamic Typewriter Effect for Roles
   const roles = personalData.dynamicRoles || [

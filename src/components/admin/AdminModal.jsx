@@ -103,7 +103,7 @@ const AdminModal = ({ isOpen, onClose }) => {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-mono">
-                Live Section Controller · Shortcut: Ctrl+Shift+A
+                Live Section Controller · /admin
               </p>
             </div>
           </div>
@@ -156,7 +156,7 @@ const AdminModal = ({ isOpen, onClose }) => {
                     setPasscodeInput(e.target.value);
                     if (passcodeError) setPasscodeError(false);
                   }}
-                  placeholder="Enter passcode (Default: abir2026)"
+                  placeholder="Enter admin passcode"
                   autoFocus
                   className={`w-full px-4 py-2.5 rounded-xl bg-slate-950 border text-white text-center text-sm font-mono tracking-widest focus:outline-none transition-colors ${
                     passcodeError
@@ -181,10 +181,6 @@ const AdminModal = ({ isOpen, onClose }) => {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </form>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-[11px] text-slate-500 font-mono">
-              Default passcode: <span className="text-emerald-400">abir2026</span>
-            </div>
           </div>
         ) : (
           /* Authenticated Dashboard Screen */

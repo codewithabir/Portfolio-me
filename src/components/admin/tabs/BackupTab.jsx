@@ -131,7 +131,7 @@ export const navLinks = ${JSON.stringify(allData.navLinks, null, 2)};
       <form onSubmit={handleSavePin} className="p-4 rounded-xl border border-slate-800 bg-slate-950/40 space-y-3">
         <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block flex items-center gap-2">
           <Key className="w-4 h-4 text-amber-400" />
-          Change Admin Passcode (Default: abir2026)
+          Change Admin Passcode
         </label>
         <div className="flex items-center gap-2">
           <input

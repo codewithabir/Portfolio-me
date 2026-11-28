@@ -1,10 +1,10 @@
 import React from 'react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
 import { navLinks } from '../../data/portfolioData';
-import { Mail, ArrowUp, Terminal, Heart, Code2, Lock } from 'lucide-react';
+import { Mail, ArrowUp, Terminal, Heart, Code2 } from 'lucide-react';
 import { Github, Linkedin } from '../common/BrandIcons';
 
-const Footer = ({ onOpenAdmin }) => {
+const Footer = () => {
   const { personalData } = usePortfolioData();
   const scrollToTop = () => {
     window.scrollTo({
@@ -128,15 +128,6 @@ const Footer = ({ onOpenAdmin }) => {
             <span className="hidden sm:inline-flex items-center gap-1">
               Crafted with React, Tailwind & Passion
             </span>
-
-            <button
-              onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 text-slate-500 hover:text-emerald-500 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-all text-xs cursor-pointer shadow-xs"
-              title="Admin Control Terminal (Ctrl+Shift+A)"
-            >
-              <Lock className="w-3 h-3 text-emerald-500" />
-              <span>Admin</span>
-            </button>
 
             <button
               onClick={scrollToTop}

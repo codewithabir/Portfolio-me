@@ -14,9 +14,26 @@ import Contact from './components/sections/Contact';
 import ResumeModal from './components/common/ResumeModal';
 import AdminModal from './components/admin/AdminModal';
 
+const checkIsAdminUrl = () => {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  return path.endsWith('/admin') || hash === '#admin' || hash === '#/admin';
+};
+
+const getBaseUrl = () => {
+  let path = window.location.pathname.replace(/\/admin\/?$/i, '');
+  if (!path || path === '') path = '/';
+  return path;
+};
+
+const getAdminUrl = () => {
+  const base = getBaseUrl();
+  return base.endsWith('/') ? `${base}admin` : `${base}/admin`;
+};
+
 function PortfolioContent() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(checkIsAdminUrl);
 
   const handleOpenResume = () => {
     setIsResumeModalOpen(true);
@@ -26,20 +43,42 @@ function PortfolioContent() {
     setIsResumeModalOpen(false);
   };
 
-  const handleOpenAdmin = () => {
-    setIsAdminModalOpen(true);
-  };
-
   const handleCloseAdmin = () => {
     setIsAdminModalOpen(false);
+    if (checkIsAdminUrl()) {
+      window.history.pushState({}, '', getBaseUrl());
+    }
   };
+
+  // Sync state when URL changes (popstate or hashchange)
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const isTargetAdmin = checkIsAdminUrl();
+      setIsAdminModalOpen(isTargetAdmin);
+    };
+
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
+  }, []);
 
   // Keyboard shortcut listener: Ctrl+Shift+A (or Cmd+Shift+A) to open Admin Portal
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
-        setIsAdminModalOpen(prev => !prev);
+        setIsAdminModalOpen(prev => {
+          const next = !prev;
+          if (next) {
+            window.history.pushState({ admin: true }, '', getAdminUrl());
+          } else {
+            window.history.pushState({}, '', getBaseUrl());
+          }
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -79,7 +118,7 @@ function PortfolioContent() {
       </main>
 
       {/* Footer */}
-      <Footer onOpenAdmin={handleOpenAdmin} />
+      <Footer />
 
       {/* Resume Modal */}
       <ResumeModal
