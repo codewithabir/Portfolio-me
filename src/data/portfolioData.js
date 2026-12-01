@@ -221,7 +221,7 @@ export const educationData = [
   }
 ];
 
-export const activitiesData = [
+export const clubRolesData = [
   {
     title: "NITER Computer Club (NCC)",
     role: "Junior Office Secretary",
@@ -238,29 +238,34 @@ export const activitiesData = [
   },
   {
     title: "Programming & Technology Events",
-    role: "Organizer & Participant",
-    badge: "Workshops & Contests",
+    role: "Organizer & Coordinator",
+    badge: "Campus & Tech Events",
     period: "Ongoing",
-    description: "Actively involved in organizing and competing in regional tech fests, inter-university hackathons, and programming sessions.",
+    description: "Actively involved in coordinating campus tech fests, peer coding sessions, and collaborative technical workshops at NITER.",
     keyResponsibilities: [
-      "Participated in competitive programming contests solving algorithmic problems under time constraints.",
-      "Organized student workshops on Git/GitHub fundamentals, Web Development essentials, and modern IDE workflows.",
-      "Attended industry guest lectures on cloud computing, modern software architectures, and career pathways."
+      "Supporting competitive programming practice sessions and intra-department coding events.",
+      "Coordinating student workshops on Git/GitHub fundamentals, Web Development essentials, and modern IDE workflows.",
+      "Assisting industry guest lecture operations and campus technology seminars."
     ],
-    impact: "Cultivating a culture of continuous learning and teamwork."
-  },
+    impact: "Cultivating a collaborative culture of continuous learning and teamwork across the department."
+  }
+];
+
+export const activitiesData = clubRolesData;
+
+export const achievementsData = [
   {
-    title: "Future Milestones & Certifications",
-    role: "Lifelong Learner",
-    badge: "Roadmap 2026",
-    period: "In Progress",
-    description: "Actively working toward industry-recognized certifications and open-source contributions.",
-    keyResponsibilities: [
-      "Targeting certifications in Advanced Data Structures & Algorithms, Java Software Architecture, and Fullstack Development.",
-      "Contributing to reputable open-source repositories and expanding community developer tooling.",
-      "Preparing for competitive hackathons and engineering internships."
-    ],
-    impact: "Designed to be seamlessly updated as new certifications and accolades are achieved."
+    id: "ach-competitive-programming",
+    title: "Competitive Programming & Campus Tech Contests",
+    category: "Competition",
+    issuer: "NITER & Online Judge Platforms",
+    date: "2024 – Present",
+    badge: "Active Participant",
+    location: "Dhaka, Bangladesh",
+    credentialUrl: "",
+    description: "Actively competing in intra-university programming contests and algorithmic challenges, solving data structures and algorithmic problems under strict time constraints.",
+    tags: ["C++", "Data Structures", "Algorithms", "Problem Solving"],
+    attachments: []
   }
 ];
 
@@ -317,5 +322,6 @@ export const navLinks = [
   { name: "Projects", href: "#projects" },
   { name: "Education", href: "#education" },
   { name: "Activities", href: "#activities" },
+  { name: "Achievements", href: "#achievements" },
   { name: "Contact", href: "#contact" }
 ];

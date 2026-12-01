@@ -14,18 +14,18 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950/80 transition-colors duration-300">
+    <footer className="relative border-t border-red-200/70 dark:border-red-950/60 bg-[#F5ECEE]/90 dark:bg-[#080406]/95 transition-colors duration-300">
       {/* Decorative gradient blur */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-50"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-60"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Col 1: Identity & Tagline */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 p-0.5">
-                <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
-                  <Terminal className="w-4 h-4 text-cyan-400" />
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-red-600 via-rose-500 to-orange-500 p-0.5">
+                <div className="w-full h-full bg-[#0B0608] rounded-[7px] flex items-center justify-center">
+                  <Terminal className="w-4 h-4 text-red-400" />
                 </div>
               </div>
               <span className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
@@ -33,11 +33,11 @@ const Footer = () => {
               </span>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-md leading-relaxed">
               "{personalData.footerTagline}"
             </p>
 
-            <p className="text-xs text-slate-500 dark:text-slate-500 font-mono">
+            <p className="text-xs text-slate-500 dark:text-zinc-500 font-mono">
               CSE Department · {personalData.university} · Session 2023–2024
             </p>
 
@@ -47,7 +47,7 @@ const Footer = () => {
                 href={personalData.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500 transition-all duration-200"
+                className="w-9 h-9 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white dark:bg-[#180C10] flex items-center justify-center text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:border-red-500 transition-all duration-200"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
@@ -56,14 +56,14 @@ const Footer = () => {
                 href={personalData.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500 transition-all duration-200"
+                className="w-9 h-9 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white dark:bg-[#180C10] flex items-center justify-center text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:border-red-500 transition-all duration-200"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${personalData.email}`}
-                className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500 transition-all duration-200"
+                className="w-9 h-9 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white dark:bg-[#180C10] flex items-center justify-center text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:border-red-500 transition-all duration-200"
                 aria-label="Email Contact"
               >
                 <Mail className="w-4 h-4" />
@@ -73,7 +73,7 @@ const Footer = () => {
 
           {/* Col 2: Navigation Links */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-4 font-mono">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-zinc-200 mb-4 font-mono">
               Quick Links
             </h4>
             <ul className="space-y-2 text-sm">
@@ -81,7 +81,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors duration-150"
+                    className="text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors duration-150"
                   >
                     {link.name}
                   </a>
@@ -92,7 +92,7 @@ const Footer = () => {
 
           {/* Col 3: Academic & Community */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-4 font-mono">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-zinc-200 mb-4 font-mono">
               Sections
             </h4>
             <ul className="space-y-2 text-sm">
@@ -100,7 +100,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors duration-150"
+                    className="text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors duration-150"
                   >
                     {link.name}
                   </a>
@@ -109,7 +109,7 @@ const Footer = () => {
               <li>
                 <a
                   href="#github"
-                  className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors duration-150"
+                  className="text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors duration-150"
                 >
                   GitHub Showcase
                 </a>
@@ -119,7 +119,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
+        <div className="pt-8 border-t border-red-200/70 dark:border-red-950/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
           <div className="flex items-center gap-1.5">
             <span>© 2026 Md. Abir Hossan. All Rights Reserved.</span>
           </div>
@@ -131,7 +131,7 @@ const Footer = () => {
 
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-400 dark:hover:border-cyan-500/50 transition-all duration-200 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white dark:bg-[#180C10] text-slate-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-400 dark:hover:border-red-500/50 transition-all duration-200 cursor-pointer shadow-xs"
               aria-label="Back to top"
             >
               <span>Back to Top</span>

@@ -4,7 +4,8 @@ import {
   skillsData as defaultSkillsData, 
   projectsData as defaultProjectsData, 
   educationData as defaultEducationData, 
-  activitiesData as defaultActivitiesData, 
+  clubRolesData,
+  achievementsData as defaultAchievementsData,
   githubData as defaultGithubData,
   navLinks as defaultNavLinks
 } from '../data/portfolioData';
@@ -12,7 +13,7 @@ import {
 const PortfolioDataContext = createContext();
 
 const STORAGE_KEY = 'abir_portfolio_data_v1';
-const PASSCODE_STORAGE_KEY = 'abir_admin_passcode';
+const PASSCODE_STORAGE_KEY = 'abir_admin_passcode_v2';
 const DEFAULT_PASSCODE = 'abir2026';
 
 export const PortfolioDataProvider = ({ children }) => {
@@ -27,9 +28,12 @@ export const PortfolioDataProvider = ({ children }) => {
           skillsData: parsed.skillsData || defaultSkillsData,
           projectsData: parsed.projectsData || defaultProjectsData,
           educationData: parsed.educationData || defaultEducationData,
-          activitiesData: parsed.activitiesData || defaultActivitiesData,
+          activitiesData: clubRolesData,
+          achievementsData: Array.isArray(parsed.achievementsData)
+            ? parsed.achievementsData
+            : defaultAchievementsData,
           githubData: parsed.githubData || defaultGithubData,
-          navLinks: parsed.navLinks || defaultNavLinks
+          navLinks: defaultNavLinks
         };
       }
     } catch (e) {
@@ -40,7 +44,8 @@ export const PortfolioDataProvider = ({ children }) => {
       skillsData: defaultSkillsData,
       projectsData: defaultProjectsData,
       educationData: defaultEducationData,
-      activitiesData: defaultActivitiesData,
+      activitiesData: clubRolesData,
+      achievementsData: defaultAchievementsData,
       githubData: defaultGithubData,
       navLinks: defaultNavLinks
     };
@@ -82,10 +87,10 @@ export const PortfolioDataProvider = ({ children }) => {
     }));
   };
 
-  const updateActivitiesData = (updater) => {
+  const updateAchievementsData = (updater) => {
     setData(prev => ({
       ...prev,
-      activitiesData: typeof updater === 'function' ? updater(prev.activitiesData) : updater
+      achievementsData: typeof updater === 'function' ? updater(prev.achievementsData) : updater
     }));
   };
 
@@ -110,7 +115,8 @@ export const PortfolioDataProvider = ({ children }) => {
       skillsData: defaultSkillsData,
       projectsData: defaultProjectsData,
       educationData: defaultEducationData,
-      activitiesData: defaultActivitiesData,
+      activitiesData: clubRolesData,
+      achievementsData: defaultAchievementsData,
       githubData: defaultGithubData,
       navLinks: defaultNavLinks
     };
@@ -118,14 +124,16 @@ export const PortfolioDataProvider = ({ children }) => {
     localStorage.removeItem(STORAGE_KEY);
   };
 
-  // Import custom JSON
+  // Import custom JSON (club roles remain static)
   const importAllData = (importedData) => {
     if (!importedData || typeof importedData !== 'object') {
       throw new Error('Invalid data format');
     }
     setData(prev => ({
       ...prev,
-      ...importedData
+      ...importedData,
+      activitiesData: clubRolesData,
+      navLinks: defaultNavLinks
     }));
   };
 
@@ -151,13 +159,14 @@ export const PortfolioDataProvider = ({ children }) => {
         projectsData: data.projectsData,
         educationData: data.educationData,
         activitiesData: data.activitiesData,
+        achievementsData: data.achievementsData,
         githubData: data.githubData,
         navLinks: data.navLinks,
         allData: data,
         updatePersonalData,
         updateSkillsData,
         updateEducationData,
-        updateActivitiesData,
+        updateAchievementsData,
         updateProjectsData,
         updateGithubData,
         resetAllData,

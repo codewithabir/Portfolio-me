@@ -66,7 +66,7 @@ const Navbar = ({ onOpenResume }) => {
         const section = sections[i];
         const el = document.getElementById(section);
         if (el) {
-          const top = el.offsetTop;
+          const top = section === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY;
           if (scrollPosition >= top) {
             setActiveSection(section);
             break;
@@ -113,16 +113,20 @@ const Navbar = ({ onOpenResume }) => {
     // Set active section immediately so the pill smoothly glides directly to the target
     setActiveSection(sectionId);
 
-    const target = document.querySelector(href);
-    if (target) {
-      const navOffset = 75;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+    if (sectionId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const target = document.querySelector(href);
+      if (target) {
+        const navOffset = 60;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navOffset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
     }
 
     // Release lock once smooth scrolling has concluded
@@ -150,14 +154,14 @@ const Navbar = ({ onOpenResume }) => {
             className="flex items-center gap-2.5 group focus:outline-none"
             onClick={(e) => handleNavClick(e, '#home')}
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 via-indigo-500 to-cyan-400 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-300">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <Terminal className="w-4 h-4 text-emerald-400 group-hover:text-cyan-400 group-hover:rotate-12 transition-all duration-300" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 via-rose-500 to-orange-500 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-300">
+              <div className="w-full h-full bg-[#0B0608] rounded-[10px] flex items-center justify-center">
+                <Terminal className="w-4 h-4 text-red-400 group-hover:text-amber-300 group-hover:rotate-12 transition-all duration-300" />
               </div>
             </div>
             <div className="flex flex-col">
               <span className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">
-                Abir<span className="text-emerald-500 dark:text-cyan-400 font-mono">.dev</span>
+                Abir<span className="text-red-600 dark:text-red-400 font-mono">.dev</span>
               </span>
             </div>
           </a>
@@ -165,7 +169,7 @@ const Navbar = ({ onOpenResume }) => {
           {/* Desktop Navigation Links with Hardware-Accelerated Sliding Clear Shade */}
           <nav
             ref={navContainerRef}
-            className="relative hidden lg:flex items-center p-1.5 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg shadow-black/5"
+            className="relative hidden lg:flex items-center p-1.5 rounded-2xl border border-red-200/80 dark:border-red-500/20 bg-white/80 dark:bg-[#160B0E]/80 backdrop-blur-xl shadow-lg shadow-black/5"
           >
             {/* The Clear Transparent Button Shade that smoothly slides from button to button */}
             <div
@@ -178,10 +182,10 @@ const Navbar = ({ onOpenResume }) => {
                 transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease',
                 willChange: 'transform, width'
               }}
-              className="absolute left-0 rounded-xl bg-slate-900/5 dark:bg-emerald-500/15 border border-slate-900/10 dark:border-emerald-400/35 shadow-xs backdrop-blur-md pointer-events-none z-0 overflow-hidden"
+              className="absolute left-0 rounded-xl bg-red-900/8 dark:bg-red-500/18 border border-red-500/25 dark:border-red-400/35 shadow-xs backdrop-blur-md pointer-events-none z-0 overflow-hidden"
             >
               {/* Subtle cyber gradient sheen inside the sliding capsule */}
-              <div className="w-full h-full rounded-xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-indigo-500/10 opacity-80"></div>
+              <div className="w-full h-full rounded-xl bg-gradient-to-r from-red-500/15 via-rose-500/15 to-orange-500/15 opacity-80"></div>
             </div>
 
             {/* Individual Navigation Buttons */}
@@ -194,10 +198,10 @@ const Navbar = ({ onOpenResume }) => {
                   ref={(el) => (itemRefs.current[sectionId] = el)}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative z-10 px-4 py-2 rounded-xl text-xs xl:text-sm font-medium transition-colors duration-200 select-none flex items-center justify-center cursor-pointer ${
+                  className={`relative z-10 px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium transition-colors duration-200 select-none flex items-center justify-center cursor-pointer ${
                     isActive
-                      ? 'text-emerald-600 dark:text-cyan-300 font-semibold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      ? 'text-red-700 dark:text-red-300 font-semibold'
+                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
                   }`}
                 >
                   {link.name}
@@ -211,21 +215,21 @@ const Navbar = ({ onOpenResume }) => {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-cyan-400 hover:border-emerald-400/40 dark:hover:border-cyan-500/50 shadow-sm transition-all duration-200 cursor-pointer"
+              className="p-2.5 rounded-xl border border-red-200/80 dark:border-red-900/50 bg-white/80 dark:bg-[#160B0E]/80 text-slate-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-400/40 dark:hover:border-red-500/50 shadow-sm transition-all duration-200 cursor-pointer"
               aria-label="Toggle Dark/Light Mode"
               title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-indigo-600" />
+                <Moon className="w-4 h-4 text-red-600" />
               )}
             </button>
 
             {/* Resume Button */}
             <button
               onClick={onOpenResume}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-emerald-600 via-indigo-600 to-cyan-600 text-white shadow-md hover:shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white shadow-md shadow-red-600/25 hover:shadow-red-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -236,23 +240,23 @@ const Navbar = ({ onOpenResume }) => {
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
+              className="p-2 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white/75 dark:bg-[#160B0E]/75 text-slate-700 dark:text-zinc-300"
               aria-label="Toggle Theme"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-indigo-600" />
+                <Moon className="w-4 h-4 text-red-600" />
               )}
             </button>
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-2 rounded-lg border border-red-200/80 dark:border-red-900/50 bg-white/75 dark:bg-[#160B0E]/75 text-slate-800 dark:text-zinc-200 hover:bg-red-50 dark:hover:bg-red-950/60"
               aria-label="Toggle Navigation Menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-emerald-500" />
+                <X className="w-5 h-5 text-red-500" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
@@ -263,7 +267,7 @@ const Navbar = ({ onOpenResume }) => {
 
       {/* Mobile Slide-down Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden glass-card border-b border-slate-200 dark:border-slate-800/80 px-4 pt-3 pb-6 mt-2 mx-3 rounded-2xl shadow-2xl transition-all animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden glass-card border-b border-red-200/80 dark:border-red-900/50 px-4 pt-3 pb-6 mt-2 mx-3 rounded-2xl shadow-2xl transition-all animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
@@ -274,21 +278,21 @@ const Navbar = ({ onOpenResume }) => {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-cyan-400 font-semibold border border-emerald-400/30'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                      ? 'bg-red-500/15 text-red-700 dark:text-red-300 font-semibold border border-red-400/30'
+                      : 'text-slate-700 dark:text-zinc-300 hover:bg-red-50 dark:hover:bg-red-950/50'
                   }`}
                 >
                   {link.name}
                 </a>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="pt-3 mt-2 border-t border-red-200/70 dark:border-red-900/50 flex items-center justify-between">
               <button
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   onOpenResume();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-md cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white shadow-md cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>View & Download Resume</span>

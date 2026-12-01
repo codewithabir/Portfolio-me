@@ -21,7 +21,7 @@ const ContactTab = ({ personalData, onSave }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {showSavedToast && (
-        <div className="p-3 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 rounded-xl flex items-center gap-2 text-sm font-medium animate-in fade-in">
+        <div className="p-3 bg-zinc-900 border border-zinc-700 text-white rounded-xl flex items-center gap-2 text-sm font-medium animate-in fade-in">
           <Check className="w-4 h-4" />
           <span>Contact details and social links updated successfully in live site!</span>
         </div>
@@ -29,8 +29,8 @@ const ContactTab = ({ personalData, onSave }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5 text-emerald-400" />
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1 flex items-center gap-1.5">
+            <Mail className="w-3.5 h-3.5 text-zinc-300" />
             Direct Email Address
           </label>
           <input
@@ -39,13 +39,13 @@ const ContactTab = ({ personalData, onSave }) => {
             value={formData.email || ''}
             onChange={handleChange}
             placeholder="codewithabir@gmail.com"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-white text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-white text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1 flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-zinc-300" />
             Location & City
           </label>
           <input
@@ -54,13 +54,13 @@ const ContactTab = ({ personalData, onSave }) => {
             value={formData.location || ''}
             onChange={handleChange}
             placeholder="Dhaka, Bangladesh"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-white text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-white text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">
           Availability Status Badge
         </label>
         <input
@@ -69,14 +69,14 @@ const ContactTab = ({ personalData, onSave }) => {
           value={formData.status || ''}
           onChange={handleChange}
           placeholder="Open to Collaborations & Learning Opportunities"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-emerald-400 text-sm focus:border-emerald-500 focus:outline-none"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-zinc-100 text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600"
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
-            <Github className="w-3.5 h-3.5 text-slate-300" />
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1 flex items-center gap-1.5">
+            <Github className="w-3.5 h-3.5 text-zinc-300" />
             GitHub Profile URL
           </label>
           <input
@@ -85,13 +85,13 @@ const ContactTab = ({ personalData, onSave }) => {
             value={formData.githubUrl || ''}
             onChange={handleChange}
             placeholder="https://github.com/codewithabir"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-white text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-white text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
-            <Linkedin className="w-3.5 h-3.5 text-blue-400" />
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1 flex items-center gap-1.5">
+            <Linkedin className="w-3.5 h-3.5 text-zinc-300" />
             LinkedIn Profile URL
           </label>
           <input
@@ -100,13 +100,13 @@ const ContactTab = ({ personalData, onSave }) => {
             value={formData.linkedinUrl || ''}
             onChange={handleChange}
             placeholder="https://linkedin.com/in/codewithabir"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-white text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-white text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">
           GitHub Username (For GitHub Section stats)
         </label>
         <input
@@ -115,15 +115,15 @@ const ContactTab = ({ personalData, onSave }) => {
           value={formData.githubUsername || ''}
           onChange={handleChange}
           placeholder="codewithabir"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-white text-sm focus:border-emerald-500 focus:outline-none font-mono"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-zinc-800 text-white text-sm focus:border-zinc-400 focus:bg-[#0F0F0F] focus:outline-none placeholder:text-zinc-600 font-mono"
         />
       </div>
 
       {/* Save Button */}
-      <div className="flex justify-end pt-4 border-t border-slate-800">
+      <div className="flex justify-end pt-4 border-t border-zinc-900">
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-semibold text-sm hover:from-emerald-400 hover:to-cyan-400 shadow-md shadow-emerald-500/20 flex items-center gap-2 cursor-pointer transition-all"
+          className="px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 flex items-center gap-2 cursor-pointer transition-all"
         >
           <Save className="w-4 h-4" />
           Save Contact Details
